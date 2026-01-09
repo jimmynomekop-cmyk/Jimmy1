@@ -1,0 +1,33 @@
+import { motion } from "framer-motion"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Cpu, Search, LineChart, ShieldCheck } from "lucide-react";
+
+export default function Site() { return ( <div className="min-h-screen bg-black text-white font-sans"> {/* Hero */} <section className="relative overflow-hidden px-8 py-32 text-center"> <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-5xl md:text-7xl font-bold tracking-tight" > Precision Meets Collecting </motion.h1> <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-300"> A next‑generation platform for trading card analysis, valuation, scanning, and market intelligence. </p> <div className="mt-10 flex justify-center gap-4"> <Button className="rounded-2xl px-6 py-3">Explore Platform</Button> <Button variant="outline" className="rounded-2xl px-6 py-3">View Features</Button> </div> </section>
+
+{/* Features */}
+  <section className="px-8 py-24 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <Feature icon={<Search />} title="Smart Search" desc="Instantly locate cards by set, number, rarity, or player." />
+    <Feature icon={<LineChart />} title="Market Intelligence" desc="Real‑time pricing trends and historical performance." />
+    <Feature icon={<Cpu />} title="AI‑Assisted Scanning" desc="Surface flaws, centering, and edge wear using vision models." />
+    <Feature icon={<ShieldCheck />} title="Compliance‑First" desc="Original design, neutral language, and zero trademark risk." />
+  </section>
+
+  {/* Vision */}
+  <section className="px-8 py-24 bg-gradient-to-b from-black to-gray-900">
+    <Card className="bg-gray-950 border-gray-800 rounded-2xl max-w-4xl mx-auto">
+      <CardContent className="p-10">
+        <h2 className="text-3xl font-semibold">Built Like the Future</h2>
+        <p className="mt-4 text-gray-300">
+          Inspired by high‑performance computing brands, this platform embraces clarity, restraint, and power — without copying protected layouts, trademarks, or trade dress.
+        </p>
+      </CardContent>
+    </Card>
+  </section>
+
+  {/* Footer */}
+  <footer className="px-8 py-12 text-center text-gray-500 text-sm">
+    Independent platform. No affiliation with card manufacturers or technology brands.
+  </footer>
+</div>
+
+); }
+
+function Feature({ icon, title, desc }) { return ( <motion.div whileHover={{ y: -4 }} className="bg-gray-950 border border-gray-800 rounded-2xl p-6 shadow-lg" > <div className="h-10 w-10 mb-4">{icon}</div> <h3 className="text-xl font-medium">{title}</h3> <p className="mt-2 text-gray-400 text-sm">{desc}</p> </motion.div> ); }
